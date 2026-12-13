@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Konfigurasi Neovim berbasis NvChad yang dibuat supaya editor terasa cepat, rapi, dan siap dipakai untuk coding harian.
+  An NvChad-based Neovim configuration built to make the editor feel fast, tidy, and ready for daily coding.
 </p>
 
 <p align="center">
@@ -17,68 +17,68 @@
   <a href="https://www.nerdfonts.com/"><img alt="Nerd Fonts" src="https://img.shields.io/badge/Icons-Nerd_Fonts-0F172A?style=for-the-badge&logo=fontawesome&logoColor=white"></a>
 </p>
 
-## Ringkasan
+## Overview
 
-Repo ini berisi konfigurasi kustom untuk Neovim + NvChad. Di dalamnya sudah ada konfigurasi UI, LSP, formatter, snippet, file explorer, Treesitter, dan beberapa plugin tambahan seperti Triforce, Trouble, Todo Comments, Markview, Neocord, Floaterm, Timerly, dan Typr.
+This repo contains a custom configuration for Neovim + NvChad. It already includes configuration for the UI, LSP, formatters, snippets, file explorer, Treesitter, and a few extra plugins such as Triforce, Trouble, Todo Comments, Markview, Neocord, Floaterm, Timerly, and Typr.
 
-Konfigurasi ini cocok untuk kamu yang ingin Neovim tampil seperti IDE, tetapi tetap ringan dan gampang dikustom.
+This configuration suits you if you want Neovim to look like an IDE while staying lightweight and easy to customize.
 
-## Fitur Utama
+## Key Features
 
-- Base editor menggunakan Neovim dan NvChad.
-- Plugin dikelola otomatis oleh `lazy.nvim`.
-- Tema `everblush` dengan statusline minimal.
-- File explorer `nvim-tree` yang tetap menampilkan dotfiles dan file dari `.gitignore`.
-- LSP untuk HTML, CSS, C/C++, PHP, Python, Go, TypeScript/JavaScript, Rust, dan Java.
-- Inlay hints otomatis saat LSP aktif.
-- Formatter via `conform.nvim` untuk Lua, CSS, HTML, Python, C/C++, PHP, JavaScript, TypeScript, dan Blade.
-- Treesitter untuk syntax highlight beberapa bahasa populer.
-- Dukungan Blade/PHP, snippet custom, TODO comments, diagnostics list, floating terminal, dan markdown preview.
-- Siap dipakai bareng terminal modern seperti Kitty.
+- Base editor uses Neovim and NvChad.
+- Plugins are managed automatically by `lazy.nvim`.
+- `everblush` theme with a minimal statusline.
+- `nvim-tree` file explorer that still shows dotfiles and files from `.gitignore`.
+- LSP for HTML, CSS, C/C++, PHP, Python, Go, TypeScript/JavaScript, Rust, and Java.
+- Automatic inlay hints when LSP is active.
+- Formatting via `conform.nvim` for Lua, CSS, HTML, Python, C/C++, PHP, JavaScript, TypeScript, and Blade.
+- Treesitter for syntax highlighting in several popular languages.
+- Blade/PHP support, custom snippets, TODO comments, diagnostics list, floating terminal, and markdown preview.
+- Ready to use alongside a modern terminal such as Kitty.
 
-## Logo & Teknologi
+## Logo & Tech
 
-| Teknologi | Fungsi | Link |
+| Technology | Role | Link |
 | --- | --- | --- |
-| Neovim | Editor utama | [Website](https://neovim.io/) / [Download](https://github.com/neovim/neovim/releases/latest) |
-| NvChad | Framework konfigurasi Neovim | [nvchad.com](https://nvchad.com/) |
-| Lua | Bahasa konfigurasi | [lua.org](https://www.lua.org/) |
+| Neovim | Main editor | [Website](https://neovim.io/) / [Download](https://github.com/neovim/neovim/releases/latest) |
+| NvChad | Neovim configuration framework | [nvchad.com](https://nvchad.com/) |
+| Lua | Configuration language | [lua.org](https://www.lua.org/) |
 | lazy.nvim | Plugin manager | [folke/lazy.nvim](https://github.com/folke/lazy.nvim) |
-| Kitty | Terminal yang direkomendasikan | [Download Kitty](https://sw.kovidgoyal.net/kitty/) |
-| Nerd Fonts | Font agar icon tampil normal | [Download Nerd Fonts](https://www.nerdfonts.com/) |
+| Kitty | Recommended terminal | [Download Kitty](https://sw.kovidgoyal.net/kitty/) |
+| Nerd Fonts | Fonts so icons display properly | [Download Nerd Fonts](https://www.nerdfonts.com/) |
 
-## Struktur Project
+## Project Structure
 
 ```text
 .
-|-- init.lua                 # Bootstrap NvChad dan lazy.nvim
+|-- init.lua                 # NvChad and lazy.nvim bootstrap
 |-- lua/
-|   |-- chadrc.lua           # Tema, UI, dashboard, highlight
-|   |-- mappings.lua         # Keymap custom
-|   |-- options.lua          # Opsi editor
-|   |-- autocmds.lua         # Autocommand custom
-|   |-- configs/             # Konfigurasi plugin/LSP/formatter
-|   |-- plugins/             # Daftar plugin tambahan
-|   `-- snippets/            # Snippet custom
-|-- lazy-lock.json           # Versi plugin yang terkunci
+|   |-- chadrc.lua           # Theme, UI, dashboard, highlights
+|   |-- mappings.lua         # Custom keymaps
+|   |-- options.lua          # Editor options
+|   |-- autocmds.lua         # Custom autocommands
+|   |-- configs/             # Plugin/LSP/formatter configuration
+|   |-- plugins/             # Additional plugin list
+|   `-- snippets/            # Custom snippets
+|-- lazy-lock.json           # Locked plugin versions
 `-- README.md
 ```
 
-## Prasyarat
+## Prerequisites
 
-Sebelum install, pastikan beberapa tools ini sudah ada:
+Before installing, make sure these tools are available:
 
-- [Neovim](https://github.com/neovim/neovim/releases/latest) versi modern.
+- A modern version of [Neovim](https://github.com/neovim/neovim/releases/latest).
 - [Git](https://git-scm.com/).
-- Terminal yang nyaman, misalnya [Kitty](https://sw.kovidgoyal.net/kitty/).
-- [Nerd Font](https://www.nerdfonts.com/) supaya icon NvChad, file explorer, dan statusline tampil rapi.
-- Tool bahasa sesuai kebutuhan, misalnya `node`, `npm`, `python`, `go`, `rust`, `clangd`, `php`, atau `composer`.
+- A comfortable terminal, for example [Kitty](https://sw.kovidgoyal.net/kitty/).
+- A [Nerd Font](https://www.nerdfonts.com/) so NvChad icons, the file explorer, and the statusline look tidy.
+- Language tools as needed, for example `node`, `npm`, `python`, `go`, `rust`, `clangd`, `php`, or `composer`.
 
-## Cara Install
+## How to Install
 
-### Linux, macOS, atau WSL
+### Linux, macOS, or WSL
 
-Backup config lama jika ada:
+Back up any existing config:
 
 ```bash
 mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true
@@ -87,36 +87,36 @@ mv ~/.local/state/nvim ~/.local/state/nvim.bak 2>/dev/null || true
 mv ~/.cache/nvim ~/.cache/nvim.bak 2>/dev/null || true
 ```
 
-Clone repo ini:
+Clone this repo:
 
 ```bash
 git clone https://github.com/nabil-udah-kenyang/Nvchad-Configuration-.git ~/.config/nvim
 ```
 
-Jalankan Neovim:
+Run Neovim:
 
 ```bash
 nvim
 ```
 
-Saat pertama kali dibuka, `lazy.nvim` akan mengunduh plugin secara otomatis. Tunggu proses selesai, lalu restart Neovim.
+On first launch, `lazy.nvim` downloads the plugins automatically. Wait for it to finish, then restart Neovim.
 
 ### Windows PowerShell
 
-Backup config lama jika ada:
+Back up any existing config:
 
 ```powershell
 Rename-Item $env:LOCALAPPDATA\nvim nvim.bak -ErrorAction SilentlyContinue
 Rename-Item $env:LOCALAPPDATA\nvim-data nvim-data.bak -ErrorAction SilentlyContinue
 ```
 
-Clone repo ini:
+Clone this repo:
 
 ```powershell
 git clone https://github.com/nabil-udah-kenyang/Nvchad-Configuration-.git $env:LOCALAPPDATA\nvim
 ```
 
-Jalankan:
+Run:
 
 ```powershell
 nvim
@@ -124,43 +124,43 @@ nvim
 
 ## One-liner
 
-Untuk Linux, macOS, atau WSL:
+For Linux, macOS, or WSL:
 
 ```bash
 git clone https://github.com/nabil-udah-kenyang/Nvchad-Configuration-.git ~/.config/nvim && nvim
 ```
 
-## Setelah Install
+## After Install
 
-Jalankan health check:
+Run the health check:
 
 ```vim
 :checkhealth
 ```
 
-Cek plugin:
+Check plugins:
 
 ```vim
 :Lazy
 ```
 
-Cek LSP aktif:
+Check active LSP:
 
 ```vim
 :LspInfo
 ```
 
-Format file manual:
+Format a file manually:
 
 ```vim
 :lua require("conform").format()
 ```
 
-## LSP yang Disiapkan
+## Configured LSPs
 
-Konfigurasi LSP ada di `lua/configs/lspconfig.lua`.
+The LSP configuration lives in `lua/configs/lspconfig.lua`.
 
-| Bahasa | LSP |
+| Language | LSP |
 | --- | --- |
 | HTML | `html` |
 | CSS | `cssls` |
@@ -172,11 +172,11 @@ Konfigurasi LSP ada di `lua/configs/lspconfig.lua`.
 | Rust | `rust_analyzer` |
 | Java | `jdtls` |
 
-Jika salah satu LSP belum aktif, install server yang sesuai lewat Mason atau package manager masing-masing bahasa.
+If one of the LSPs is not active, install the matching server through Mason or your language's package manager.
 
-## Formatter
+## Formatters
 
-Formatter diatur di `lua/configs/conform.lua`.
+Formatters are configured in `lua/configs/conform.lua`.
 
 | Filetype | Formatter |
 | --- | --- |
@@ -188,154 +188,154 @@ Formatter diatur di `lua/configs/conform.lua`.
 | JavaScript/TypeScript | `prettierd` |
 | Blade | `blade-formatter` |
 
-## Customisasi
+## Customization
 
-- Ubah tema dan tampilan di `lua/chadrc.lua`.
-- Tambah atau ubah keymap di `lua/mappings.lua`.
-- Atur behavior editor di `lua/options.lua`.
-- Tambah plugin baru di folder `lua/plugins/`.
-- Tambah snippet custom di folder `lua/snippets/`.
+- Change the theme and appearance in `lua/chadrc.lua`.
+- Add or change keymaps in `lua/mappings.lua`.
+- Set editor behavior in `lua/options.lua`.
+- Add new plugins in the `lua/plugins/` folder.
+- Add custom snippets in the `lua/snippets/` folder.
 
 ## Troubleshooting
 
-Jika icon tidak muncul, pastikan terminal memakai Nerd Font.
+If icons do not appear, make sure the terminal uses a Nerd Font.
 
-Jika plugin gagal install, buka:
+If plugins fail to install, open:
 
 ```vim
 :Lazy
 ```
 
-Lalu coba `sync` dari menu Lazy.
+Then try `sync` from the Lazy menu.
 
-Jika LSP tidak jalan, cek:
+If LSP is not working, check:
 
 ```vim
 :checkhealth lsp
 :LspInfo
 ```
 
-Jika formatter tidak jalan, pastikan binary formatter sudah terinstall dan bisa dipanggil dari terminal.
+If the formatter is not working, make sure the formatter binary is installed and can be called from the terminal.
 
 # Neovim Cheatsheet
 
-> Gunakan `/kata` di Neovim untuk mencari shortcut dengan cepat.  
-> Notasi: `Ctrl` = tombol Control, `Space` = tombol spasi, `Shift` = tombol Shift.
+> Use `/word` in Neovim to quickly find a shortcut.  
+> Notation: `Ctrl` = Control key, `Space` = spacebar, `Shift` = Shift key.
 
 ---
 
-## Mode Normal — Navigasi
+## Normal Mode — Navigation
 
-| Shortcut | Fungsi |
+| Shortcut | Function |
 | --- | --- |
-| `w` | Ke awal kata berikutnya |
-| `b` | Ke awal kata sebelumnya |
-| `e` | Ke akhir kata berikutnya |
-| `0` | Ke awal baris |
-| `^` | Ke karakter pertama yang bukan spasi di baris |
-| `$` | Ke akhir baris |
-| `gg` | Ke baris paling atas |
-| `G` | Ke baris paling bawah |
-| `{angka}gg` | Ke baris tertentu, contoh: `20gg` |
-| `Ctrl-d` | Scroll setengah layar ke bawah |
-| `Ctrl-u` | Scroll setengah layar ke atas |
-| `zt` | Letakkan baris aktif di atas layar |
-| `zz` | Letakkan baris aktif di tengah layar |
-| `zb` | Letakkan baris aktif di bawah layar |
+| `w` | To the start of the next word |
+| `b` | To the start of the previous word |
+| `e` | To the end of the next word |
+| `0` | To the start of the line |
+| `^` | To the first non-space character in the line |
+| `$` | To the end of the line |
+| `gg` | To the top line |
+| `G` | To the bottom line |
+| `{number}gg` | To a specific line, e.g. `20gg` |
+| `Ctrl-d` | Scroll down half a screen |
+| `Ctrl-u` | Scroll up half a screen |
+| `zt` | Put the active line at the top of the screen |
+| `zz` | Put the active line in the middle of the screen |
+| `zb` | Put the active line at the bottom of the screen |
 
-## Mode Normal — Masuk Mode Lain
+## Normal Mode — Entering Other Modes
 
-| Shortcut | Fungsi |
+| Shortcut | Function |
 | --- | --- |
-| `i` | Insert sebelum kursor |
-| `I` | Insert di awal teks pada baris |
-| `a` | Insert setelah kursor |
-| `A` | Insert di akhir baris |
-| `o` | Buat baris baru di bawah lalu insert |
-| `O` | Buat baris baru di atas lalu insert |
-| `v` | Masuk Visual mode |
-| `:` | Masuk Command-line mode |
+| `i` | Insert before the cursor |
+| `I` | Insert at the start of the line's text |
+| `a` | Insert after the cursor |
+| `A` | Insert at the end of the line |
+| `o` | Create a new line below and insert |
+| `O` | Create a new line above and insert |
+| `v` | Enter Visual mode |
+| `:` | Enter Command-line mode |
 
-## Mode Normal — Edit, Salin, & Hapus
+## Normal Mode — Edit, Copy, & Delete
 
-| Shortcut | Fungsi |
+| Shortcut | Function |
 | --- | --- |
-| `x` | Hapus satu karakter di bawah kursor |
-| `p` | Paste setelah kursor |
+| `x` | Delete the character under the cursor |
+| `p` | Paste after the cursor |
 | `u` | Undo |
 | `Ctrl-r` | Redo |
-| `yy` | Salin satu baris |
-| `{angka}yy` | Salin sejumlah baris, contoh: `3yy` |
-| `dd` | Hapus satu baris |
-| `{angka}dd` | Hapus sejumlah baris, contoh: `3dd` |
-| `cc` | Hapus isi baris lalu masuk Insert mode |
-| `{angka}cc` | Hapus sejumlah baris lalu masuk Insert mode |
-| `S` | Hapus isi baris lalu masuk Insert mode |
-| `ciw` | Ubah satu kata: hapus lalu masuk Insert mode |
-| `diw` | Hapus satu kata |
-| `yiw` | Salin satu kata |
-| `.` | Ulangi perintah editing terakhir |
+| `yy` | Copy one line |
+| `{number}yy` | Copy a number of lines, e.g. `3yy` |
+| `dd` | Delete one line |
+| `{number}dd` | Delete a number of lines, e.g. `3dd` |
+| `cc` | Delete the line contents and enter Insert mode |
+| `{number}cc` | Delete a number of lines and enter Insert mode |
+| `S` | Delete the line contents and enter Insert mode |
+| `ciw` | Change one word: delete then enter Insert mode |
+| `diw` | Delete one word |
+| `yiw` | Copy one word |
+| `.` | Repeat the last editing command |
 
 ---
 
-## Visual Mode — Dasar
+## Visual Mode — Basics
 
-| Shortcut | Fungsi |
+| Shortcut | Function |
 | --- | --- |
-| `Esc` | Kembali ke Normal mode |
-| `y` | Salin pilihan |
-| `d` | Hapus / cut pilihan |
-| `v` | Mulai seleksi per karakter |
-| `V` | Seleksi satu baris penuh |
-| `v` → `b` → `e` | Pilih satu kata dari akhir ke awal |
+| `Esc` | Back to Normal mode |
+| `y` | Copy the selection |
+| `d` | Delete / cut the selection |
+| `v` | Start a character-wise selection |
+| `V` | Select one full line |
+| `v` → `b` → `e` | Select one word from end to start |
 
-## Visual Mode — Pilih Objek
+## Visual Mode — Selecting Objects
 
-> Awali dengan `v`, lalu ketik kombinasi berikut.
+> Start with `v`, then type the following combos.
 
-| Shortcut | Fungsi |
+| Shortcut | Function |
 | --- | --- |
-| `vit` | Pilih isi di dalam tag HTML / Blade |
-| `vat` | Pilih tag beserta isinya |
-| `vi(` atau `vib` | Pilih isi dalam `()` |
-| `va(` atau `vab` | Pilih `()` beserta isinya |
-| `va{` atau `vaB` | Pilih `{}` beserta isinya |
+| `vit` | Select the contents inside an HTML / Blade tag |
+| `vat` | Select the tag along with its contents |
+| `vi(` or `vib` | Select the contents inside `()` |
+| `va(` or `vab` | Select `()` along with its contents |
+| `va{` or `vaB` | Select `{}` along with its contents |
 
 ---
 
 ## Window & Buffer
 
-| Shortcut | Fungsi |
+| Shortcut | Function |
 | --- | --- |
-| `Ctrl-w` + `←/↓/↑/→` | Pindah ke window sesuai arah |
-| `Ctrl-w` lalu `v` | Split window vertikal |
-| `Space` + `x` | Tutup buffer *(keymap custom)* |
+| `Ctrl-w` + `←/↓/↑/→` | Move to the window in that direction |
+| `Ctrl-w` then `v` | Split the window vertically |
+| `Space` + `x` | Close the buffer *(custom keymap)* |
 
-## Keymap Custom / Plugin
+## Custom Keymaps / Plugins
 
-| Shortcut | Fungsi |
+| Shortcut | Function |
 | --- | --- |
 | `Ctrl-j` | Multi-cursor mode |
-| `Ctrl-p` | Buka floating terminal |
-| `Ctrl-h` | Pindah ke panel terminal sebelah kiri |
-| `Ctrl-l` | Pindah ke panel terminal sebelah kanan |
+| `Ctrl-p` | Open the floating terminal |
+| `Ctrl-h` | Move to the terminal panel on the left |
+| `Ctrl-l` | Move to the terminal panel on the right |
 
 ---
 
-## Pola yang Perlu Diingat
+## Patterns Worth Remembering
 
 ```text
-[angka] + perintah  → ulangi perintah beberapa kali
-c                    → change: hapus lalu langsung Insert mode
-d                    → delete: hapus tanpa masuk Insert mode
-y                    → yank: salin
-i                    → inside / di dalam objek
-a                    → around / objek beserta pembungkusnya
+[number] + command  → repeat the command several times
+c                    → change: delete then go straight to Insert mode
+d                    → delete: delete without entering Insert mode
+y                    → yank: copy
+i                    → inside / within an object
+a                    → around / the object plus its surrounding wrapper
 ```
 
-Contoh cepat: `ciw` = ubah kata, `diw` = hapus kata, `yiw` = salin kata.
+Quick examples: `ciw` = change word, `diw` = delete word, `yiw` = copy word.
 
 
-## Lisensi
+## License
 
-Project ini mengikuti lisensi yang ada di file [LICENSE](./LICENSE). Silakan pakai, fork, dan modifikasi sesuai kebutuhan.
+This project follows the license in the [LICENSE](./LICENSE) file. Feel free to use, fork, and modify it as needed.
