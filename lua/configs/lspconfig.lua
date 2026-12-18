@@ -13,11 +13,26 @@ local servers = {
   "rust_analyzer",
   "jdtls",
   "vue_ls",
+  "lua_ls",
+  "jsonls",
+  "yamlls",
+  "bashls",
+  "marksman",
   -- "dartls",
 }
 -- vue js
 vim.lsp.config("vue_ls", {
   filetypes = { "vue" },
+})
+
+-- lua (dipakai untuk edit config nvim ini)
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      diagnostics = { globals = { "vim" } },
+      workspace = { checkThirdParty = false },
+    },
+  },
 })
 
 -- Enable inlay hints otomatis saat LSP attach
