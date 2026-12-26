@@ -23,7 +23,11 @@ vim.opt.shell = "/usr/bin/fish"
 vim.opt.wrap = false
 
 M.base46 = {
-  theme = "everblush",
+  theme = "everforest",
+  hl_override = {
+    Comment = { fg = "#6A9955", italic = true },
+    ["@comment"] = { fg = "#6A9955", italic = true },
+  },
 }
 
 M.nvdash = {
@@ -167,9 +171,6 @@ M.colorify = {
 }
 
 vim.schedule(function()
-  vim.api.nvim_set_hl(0, "Comment", { fg = "#6A9955", italic = true })
-  vim.api.nvim_set_hl(0, "@comment", { fg = "#6A9955", italic = true })
-
   -- highlight groups untuk git blame di statusline (tanpa background, polosan)
   vim.api.nvim_set_hl(0, "StGitBlame",      { fg = "#7a8599", italic = true })
   vim.api.nvim_set_hl(0, "StGitBlameIcon",  { fg = "#e2b86a" })
