@@ -128,10 +128,15 @@ end
 
 _G.lsp = function()
   if rawget(vim, "lsp") then
-    for _, client in ipairs(vim.lsp.get_clients()) do
-      if client.attached_buffers[M.stbufnr()] then
-        return (vim.o.columns > 100 and "   LSP ~ " .. client.name .. " ") or "   LSP "
+    local names = {}
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = M.stbufnr() })) do
+      if client.name ~= "GitHub Copilot" then
+        table.insert(names, client.name)
       end
+    end
+
+    if #names > 0 then
+      return (vim.o.columns > 100 and "   LSP ~ " .. table.concat(names, ", ") .. " ") or "   LSP "
     end
   end
 
