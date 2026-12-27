@@ -86,6 +86,28 @@ M.ui = {
     order = { "mode", "file", "git", "%=", "lsp_msg", "%=", "diagnostics", "git_blame", "lsp", "cwd", "cursor" },
 
     modules = {
+      -- copilot.vim 1.59+ ikut terdaftar sebagai LSP client; jangan tampil di statusline
+      lsp = function()
+        local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid or 0)
+        local names = {}
+
+        for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
+          if client.name ~= "GitHub Copilot" then
+            table.insert(names, client.name)
+          end
+        end
+
+        if #names == 0 then
+          return ""
+        end
+
+        if vim.o.columns > 100 then
+          return "%#St_Lsp#   LSP ~ " .. table.concat(names, ", ") .. " "
+        end
+
+        return "%#St_Lsp#   LSP "
+      end,
+
       -- module git blame: tampil seperti vscode gitlens di statusline
       git_blame = function()
         local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid or 0)
