@@ -35,18 +35,7 @@ vim.lsp.config("lua_ls", {
   },
 })
 
--- Enable inlay hints otomatis saat LSP attach
-vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(args)
-    local ft = vim.bo[args.buf].filetype
-
-    if ft == "dart" then
-      vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
-    else
-      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
-    end
-  end,
-})
+-- Inlay hints dimatikan global (preview abu-abu : any dll)
 
 ------- BAGIAN INLAY HINTS UNTUK MASING MASING BAHASA --------
 -- c++ (SUCCESS)
